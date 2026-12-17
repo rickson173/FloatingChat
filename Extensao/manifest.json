@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "FloatingChat",
+  "version": "0.4.53",
+  "description": "__MSG_description__",
+  "permissions": [
+    "storage",
+    "nativeMessaging",
+    "notifications",
+    "downloads",
+    "debugger",
+    "alarms"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "i18n.js",
+        "live.js",
+        "images.js",
+        "conversation.js",
+        "activity.js",
+        "queue.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png",
+    "32": "icon32.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqjDnVwVXL3pMoaW4QF1WE+DIKUqYhI2GRu8p1A9NlVqr/tPKLTWzzOUV/ezhp2WRlVO8RcUOQJpsqQr5tgX1CjT+sOBxtZEe7srugb/LXxzdNHnggxRiPCznrG0AvLG7nYL3mVyuJdWkNS2vA5AqY6QOUEWP4bQoUaOWNXvamYGum25yM2HBCj8zcQolwLKLSceT1l5jcpJgpethQ+s4yEObJthLkcfEz3L0fHXzx0UJITEqMczAyToLO30IP/3udImdtTYlVPFprtTXrsbotT1X5FJO2Mac2beF2Yb2qt5kJAh0E44no2hgSazvxm7E7n7LqjUflGHzjY3fDqTBHwIDAQAB",
+  "background": {
+    "service_worker": "bridge.js"
+  },
+  "action": {
+    "default_title": "FloatingChat",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png",
+      "32": "icon32.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://*.oaiusercontent.com/*",
+    "https://api.github.com/*"
+  ],
+  "default_locale": "en"
+}

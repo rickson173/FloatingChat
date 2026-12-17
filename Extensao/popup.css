@@ -1,0 +1,33 @@
+:root{color-scheme:dark;font-family:"Segoe UI",system-ui,sans-serif;background:#17191f;color:#f1f3f8}
+*{box-sizing:border-box}
+body{width:320px;margin:0;padding:17px}
+header{display:flex;gap:11px;align-items:center;padding-bottom:15px;border-bottom:1px solid #343944}
+header img{flex:none;object-fit:contain}
+h1{font-size:17px;letter-spacing:-.3px;margin:0;font-weight:650}
+p{margin:3px 0 0;font-size:12px;line-height:1.45;color:#b0b7c7}
+#status[data-state="on"]{color:#91d7b5}
+main{display:grid;gap:14px;margin-top:16px}
+.setting{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.setting label{font-size:14px;font-weight:600}
+.setting p{max-width:205px}
+.switch{appearance:none;width:42px;height:24px;flex:none;cursor:pointer;border:1px solid #50586a;border-radius:16px;background:#383f4d;position:relative;margin:0;transition:background .14s}
+.switch::before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;background:#eef2fa;border-radius:50%;transition:transform .14s}
+.switch:checked{background:#3568dc;border-color:#6a95ff}
+.switch:checked::before{transform:translateX(18px)}
+.language{align-items:center;border-top:1px solid #343944;padding-top:14px}
+select{font:inherit;font-size:13px;background:#232835;border:1px solid #4b5364;color:#f1f3f8;border-radius:8px;padding:9px;max-width:175px}
+button{border:0;border-radius:9px;background:#4174e9;color:#fff;font:inherit;font-size:13px;font-weight:650;padding:11px;cursor:pointer;width:100%}
+button:hover:not(:disabled){background:#5384f6}
+button.secondary{background:#292f3c;color:#dce5f9;border:1px solid #475268}
+button.secondary:hover:not(:disabled){background:#353d4f}
+button:disabled,select:disabled,.switch:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid #8fb0ff;outline-offset:3px}
+#notice{margin:0;color:#c3cbdc;overflow-wrap:anywhere}
+#notice:empty{display:none}
+#notice[data-error="true"]{color:#ffc6a8}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.updates{display:grid;gap:8px;border-top:1px solid #343944;padding-top:14px}
+#currentVersion{font-size:12px;color:#b0b7c7}
+.releaseActions{display:flex;gap:8px}.releaseActions button{font-size:12px;padding:9px 6px}

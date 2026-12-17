@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloatingChat</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="icon48.png" alt="" width="36" height="36">
+  <div><h1>FloatingChat</h1><p id="status" role="status">Connecting…</p></div>
+</header>
+<main>
+  <div class="setting">
+    <div><label for="enabled" id="enableLabel">Floating window</label><p id="enableDescription">Show the floating chat and its bubble.</p></div>
+    <input type="checkbox" class="switch" id="enabled" aria-describedby="enableDescription" disabled>
+  </div>
+  <div class="setting language">
+    <label for="language" id="languageLabel">Language</label>
+    <select id="language" disabled>
+      <option value="en">English</option>
+      <option value="pt-BR">Português (Brasil)</option>
+    </select>
+  </div>
+  <button id="toggle" disabled>Open FloatingChat</button>
+  <button id="apply" class="secondary" hidden>Apply language now</button>
+  <section class="updates" aria-labelledby="updatesTitle">
+    <div class="setting"><label id="updatesTitle">Updates</label><span id="currentVersion"></span></div>
+    <p id="releaseStatus" role="status">Checking GitHub…</p>
+    <button id="downloadRelease" hidden>Download update</button>
+    <div class="releaseActions"><button id="checkRelease" class="secondary">Check again</button><button id="viewReleases" class="secondary">GitHub releases</button></div>
+  </section>
+  <p id="notice" role="status" aria-live="polite"></p>
+</main>
+<script src="i18n.js"></script>
+<script src="popup.js"></script>
+<script src="releases.js"></script>
+</body>
+</html>

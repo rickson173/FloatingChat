@@ -1,0 +1,72 @@
+FloatingChat 0.4.53 - Abertura, fechamento e releases GitHub
+================================================
+Atualização completa: extensão Chrome + código-fonte da janela Windows.
+Mantém o ID da extensão e o host de comunicação da instalação anterior.
+
+INSTALAÇÃO COM UPDATER
+1. Para quem usa 0.4.52 ou anterior: baixe o ZIP de transição FocusFlow-Floating-Chat-0.4.53.zip.
+2. Após a instalação, reinicie o Windows para carregar o novo updater, que aceita FloatingChat-X.Y.Z.zip. Em instalações novas, use diretamente FloatingChat-0.4.53.zip e execute Configurar-Updater.bat.
+3. Confirme a versão 0.4.53 em chrome://extensions/ e recarregue o ChatGPT.
+   Se o updater não estiver ativo ou não reconhecer o arquivo, siga o manual.
+
+INSTALAÇÃO MANUAL
+1. Extraia o ZIP. Faça backup da pasta %LOCALAPPDATA%\FloatingChat (ou FocusFlowFloatingChat em instalações antigas).
+2. Execute Instalar-Janela.bat na pasta extraída; ele compila o aplicativo localmente.
+3. Copie o conteúdo da pasta Extensao para a pasta original:
+   %LOCALAPPDATA%\FloatingChat\Extensao (ou a pasta anterior nas instalações existentes).
+4. Recarregue a extensão em chrome://extensions/ e a aba ChatGPT.
+   O instalador usa o .NET Framework do próprio Windows e não depende de WebView2.
+
+MENU NO CHROME
+- Clique no ícone azul da extensão FloatingChat: abre o novo menu.
+- English é o idioma padrão; Português (Brasil) está disponível no seletor.
+- O idioma é salvo no Chrome e aplicado ao abrir a janela. Se estiver ociosa,
+  a janela pode ser reaberta automaticamente para mudar o idioma. Se houver
+  geração, fila ativa, rascunho ou anexos, aguarde e clique em aplicar idioma.
+- O interruptor Floating window oculta a janela, bolinha e ícones auxiliares.
+  A resposta/fila podem continuar em segundo plano; ativar restaura a janela.
+  Com o interruptor desativado, o Chrome não abre novas janelas automaticamente.
+- Abrir/Fechar FloatingChat inicia ou encerra realmente o processo, incluindo a bolinha.
+  Ao fechar, rascunhos ainda não enviados na janela podem ser descartados; respostas já enviadas continuam no navegador.
+- Atualizações: consulta a release pública estável de github.com/rickson173/FloatingChat.
+  Publique tag vX.Y.Z e anexe FloatingChat-X.Y.Z.zip como arquivo da release.
+  O menu oferece download do instalador novo quando disponível; sem updater, instale manualmente.
+- Normalmente não é necessário recarregar a aba ao mudar de idioma.
+- A preferência e o interruptor ficam salvos no Chrome.
+- O conteúdo das conversas e a UI do próprio Chrome/Windows não são traduzidos.
+
+ALTERAÇÕES DA BASE 0.4.49
+- A janela deixa de tratar a região visível da página como histórico completo.
+- Mensagens já observadas são retidas quando o DOM esvazia ou virtualiza.
+- Mesclagem por identidade de turnos e ordem lógica; atualização da mesma resposta.
+- Cache de sessão em memória: até 120 mensagens e aproximadamente 1,8 MB,
+  com compactação de mensagens grandes. Não consulta histórico remoto nem
+  persiste mensagens em disco. A troca de URL/conversa limpa o cache.
+- Se mensagens antigas nunca estiveram montadas no navegador, role o chat
+  original para capturá-las. Atualizar a extensão/página reinicia esse cache.
+- O histórico pode manter mensagens anteriormente capturadas após uma edição
+  ou remoção no mesmo chat; recarregar a aba reinicia a cópia local.
+- Renderização WPF nativa para mensagens: evita WebView por resposta.
+- Texto recebido durante a geração é exibido diretamente, sem animação artificial
+  de redigitação; indicador de atividade continua.
+- Formatação de anexos, tabelas, Markdown, ícones e downloads mantida no
+  renderizador nativo; layouts complexos podem variar visualmente.
+- Proteções contra snapshots vazios e contra rolagem para um espaço vazio.
+
+TESTES
+No diretório extraído, com Node.js:
+ node Testes/test_history.cjs
+ node Testes/test_history_flow.cjs
+ node Testes/test_activity.cjs
+ node Testes/test_cards.cjs
+ node Testes/test_ff.cjs
+ node Testes/test_language.cjs
+ node Testes/test_popup.cjs
+ node Testes/test_releases.cjs
+Os cenários são simulados; a compilação/exibição WPF real deve ser validada
+no Windows. A instalação anterior permanece disponível no backup do updater.
+
+DIAGNÓSTICO
+Clique com botão direito nos três pontinhos da janela e selecione
+"Copiar diagnóstico da sincronização". Os contadores de histórico e o
+estado da captura ajudam a localizar falhas. Não há leitura de pensamentos privados.

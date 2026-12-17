@@ -1,0 +1,8 @@
+{
+  "description": {
+    "message": "Chat flutuante com respostas em tempo real, imagens, tarefas e downloads."
+  },
+  "actionTitle": {
+    "message": "Mostrar ou recolher FloatingChat"
+  }
+}

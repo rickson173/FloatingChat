@@ -1,0 +1,8 @@
+{
+  "description": {
+    "message": "Floating chat with live responses, images, tasks and downloads."
+  },
+  "actionTitle": {
+    "message": "Show or hide FloatingChat"
+  }
+}

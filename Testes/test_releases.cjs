@@ -1,0 +1,11 @@
+const assert=require('assert'),fs=require('fs'),r=require('../Extensao/releases.js');
+const fixture={tag_name:'v0.4.54',draft:false,prerelease:false,assets:[{name:'FloatingChat-0.4.54.zip',state:'uploaded',size:100,browser_download_url:'https://github.com/rickson173/FloatingChat/releases/download/v0.4.54/FloatingChat-0.4.54.zip'}]};
+assert.equal(r.parse(fixture,'0.4.53').kind,'available');
+assert.equal(r.parse(fixture,'0.4.54').kind,'current');
+assert.equal(r.parse(fixture,'0.4.100').kind,'current');
+assert.equal(r.parse({...fixture,prerelease:true},'0.4.53').kind,'unavailable');
+assert.equal(r.parse({...fixture,tag_name:'v0.4.54-beta'},'0.4.53').kind,'unavailable');
+assert.equal(r.parse({...fixture,assets:[]},'0.4.53').kind,'missing');
+assert.equal(r.parse({...fixture,assets:[{...fixture.assets[0],browser_download_url:'https://untrusted.example/FloatingChat-0.4.54.zip'}]},'0.4.53').kind,'missing');
+assert(JSON.parse(fs.readFileSync('Extensao/manifest.json')).host_permissions.includes('https://api.github.com/*'));
+console.log('PASS: release version comparison, stable release, exact installer asset and GitHub origin validation.');
