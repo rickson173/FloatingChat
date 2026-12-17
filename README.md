@@ -1,37 +1,81 @@
+<!-- floatingchat:readme-managed -->
+<div align="center">
+
 # FloatingChat
 
-A Windows floating companion for ChatGPT, with a Chrome extension and a native WPF window.
+**Keep ChatGPT close, without leaving your workflow.**
 
-**Languages:** English and Brazilian Portuguese. English is the default. Click the FloatingChat extension icon in Chrome to select a language, enable or disable the floating window, or close and reopen the native process. The window can reopen automatically when idle to apply a new language. If a request, queue or draft is active, apply again when it is safe or reopen manually. Your selection is saved locally in Chrome. Chat messages and public activity descriptions remain in their original language.
+A native floating chat window for Windows, connected to the ChatGPT tab you already have open in Chrome.
+
+[![Total downloads](https://img.shields.io/github/downloads/rickson173/FloatingChat/total?style=flat-square&label=Downloads&color=2ea44f)](https://github.com/rickson173/FloatingChat/releases)
+[![Latest release](https://img.shields.io/github/v/release/rickson173/FloatingChat?style=flat-square&label=Release&color=4078c0)](https://github.com/rickson173/FloatingChat/releases/latest)
+![Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square)
+![Chrome](https://img.shields.io/badge/Browser-Chrome-4285F4?style=flat-square)
+![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20PT--BR-6e7681?style=flat-square)
+
+[**Download the latest release**](https://github.com/rickson173/FloatingChat/releases/latest) · [Installation](#installation) · [Report an issue](https://github.com/rickson173/FloatingChat/issues)
+
+</div>
+
+## FloatingChat in action
+
+![FloatingChat showing an English chat response over a Wikipedia article](docs/floatingchat-demo.webp)
+
+*Read and write in ChatGPT while working in another window. Actual application screenshot, supplied by the developer.*
+
+<sub>Background content: <a href="https://pt.wikipedia.org/wiki/Tigre">Tigre, Portuguese Wikipedia</a> (Wikipedia contributors, CC BY-SA 4.0). Tiger photograph: Charles James Sharp, <a href="https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3.jpg">Wikimedia Commons source</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The screenshot contains a partially obscured reproduction of the article and photograph; the underlying content retains its original license.</sub>
 
 ## Features
 
-- Floating window, always-on-top pin and draggable minimized bubble.
-- Live responses, visible activity indications, and a local in-memory conversation snapshot.
-- Deferred task queue and background submission.
-- Image attachments, screenshots and file downloads.
-- Markdown and tables rendered in a native Windows window.
+| Feature | What it does |
+| --- | --- |
+| Always-on-top window | Keep ChatGPT visible while you work in other applications. |
+| Floating bubble | Minimize the window into a small draggable shortcut. |
+| Live responses | Follow streamed replies and visible activity indicators. |
+| Conversation history | Retains previously captured messages in the current browser session. |
+| Task queue | Queue prompts for background submission. |
+| Formatted replies | Display Markdown, code blocks, tables and file cards. |
+| Images and downloads | Attach images, send screenshots and download supported files. |
+| Two languages | English (default) and Brazilian Portuguese. |
+| Release updates | Check for a newer stable version directly from the Chrome extension menu. |
 
-## Install on Windows
+## Installation
 
-Requirements: Windows with .NET Framework 4.x and its C# compiler, and Google Chrome.
+**Requirements:** Windows, Google Chrome, and .NET Framework 4.x with its C# compiler.
 
-1. Extract the release archive.
-2. Run `Configurar-Updater.bat` to compile the native window and set up the optional local updater (it starts with Windows and watches your Downloads folder). Alternatively, run `Instalar-Janela.bat` and manually load the extracted `Extensao` folder instead.
-3. Open `chrome://extensions`, enable Developer mode, and select **Load unpacked**. For the updater installation, load the folder shown by the setup script under `%LOCALAPPDATA%\FloatingChat\Extensao` (existing installations retain their legacy directory).
-4. Open or reload a ChatGPT tab and click the extension icon.
+1. Download the installer ZIP, named `FloatingChat-X.Y.Z.zip`, from [GitHub Releases](https://github.com/rickson173/FloatingChat/releases/latest). Choose the attached installer ZIP, not the automatically generated source archive.
+2. Extract the ZIP and run `Configurar-Updater.bat` to compile the native app and configure the optional updater. Alternatively, run `Instalar-Janela.bat` for manual setup.
+3. Open `chrome://extensions`, turn on **Developer mode**, and select **Load unpacked**.
+4. Select the extension folder displayed by the setup script (normally `%LOCALAPPDATA%\\FloatingChat\\Extensao`). For a manual installation, select the extracted `Extensao` folder.
+5. Open or reload a ChatGPT tab, then click the FloatingChat icon in Chrome.
 
-Existing installations with the updater can download the full versioned release ZIP to Downloads without extracting it. The release archive is named `FloatingChat-X.Y.Z.zip`. Existing installations on 0.4.52 or earlier need the one-time legacy-named 0.4.53 transition archive or manual installation. Restart Windows after the transition so the running updater loads the new script. The legacy native host identity and existing install directory are retained for compatibility.
+Existing installations may retain their previous local directory. Versions 0.4.52 or earlier require the one-time transition package or manual installation before the new ZIP naming convention is supported. Restart Windows after the transition so the updater loads the new script.
 
-## GitHub releases
+## Using FloatingChat
 
-The extension menu checks the latest stable public release of [rickson173/FloatingChat](https://github.com/rickson173/FloatingChat/releases). Publish a release tagged `vX.Y.Z` and attach the full `FloatingChat-X.Y.Z.zip` installer as an asset (not the automatic source-code archive). The extension offers a download only when the release is newer and contains that exact asset. The local updater, if configured, applies downloaded ZIPs. Otherwise extract and run the installer and reload the extension. No GitHub credentials are required for public releases.
+- Pin the floating window to keep it on top of other apps.
+- Use the bubble to minimize and restore the window.
+- Use the Chrome extension menu to change languages, enable or disable the overlay, open or close the native window, and check for updates.
+- Disabling the overlay hides the window and bubble without interrupting an active response. Closing the app exits the native process; unsent drafts in that window may be lost.
+- Language changes are saved locally. If a draft, queue or response is active, apply the change after it finishes.
 
-## Language changes and tests
+## Updates
 
-The extension stores the language and window-enabled preference locally in Chrome and sends the selected language when the native window connects. The native window also remembers its last language in `language.txt`. Disabling the window hides it and its bubble without canceling an active response or queue, and prevents new automatic windows. Close FloatingChat exits the native application (including its bubble); Open FloatingChat starts it again. Any unsent native draft is discarded when closing; already submitted ChatGPT responses continue in Chrome. Chrome's extension metadata and operating-system dialogs may follow the Chrome or Windows language instead.
+The extension checks the latest public stable release and offers the matching installer ZIP when a newer version is available. If the local updater is configured, downloading the ZIP to your Downloads folder triggers installation. Otherwise, extract and install manually.
 
-From the extracted folder, run the simulated tests using Node.js:
+No GitHub login is required to use the public release download feature.
+
+## Privacy and compatibility
+
+FloatingChat communicates with the ChatGPT page already open in your browser. It uses Chrome native messaging, download and debugger permissions to connect to the native Windows window and support background tasks.
+
+Captured conversation history is a session-memory snapshot, not a remote history archive. Browser interface changes may affect compatibility. Review the source code and requested permissions before installing.
+
+FloatingChat is an independent project and is not affiliated with or endorsed by OpenAI.
+
+## Development and testing
+
+The project combines a native C# WPF window with a Chrome Manifest V3 extension. To run the simulated tests from the project folder, with Node.js installed:
 
 ```sh
 node Testes/test_language.cjs
@@ -44,6 +88,12 @@ node Testes/test_history.cjs
 node Testes/test_history_flow.cjs
 ```
 
-The application uses the ChatGPT page that you already have open. It is not an official OpenAI product. Browser UI changes can affect compatibility. The extension uses Chrome native messaging and download/debugger permissions to communicate with the local window and perform supported background actions. Conversations are not translated, and captured history is held in session memory; it does not retrieve unmounted older messages from a remote history API. Review the code and browser permissions before installing.
+For maintainers: publish stable releases tagged `vX.Y.Z` with the matching `FloatingChat-X.Y.Z.zip` installer attached. The download badge counts release asset downloads, not unique users.
 
-See `LEIA-ME.txt` for Portuguese instructions.
+See [LEIA-ME.txt](LEIA-ME.txt) for Portuguese instructions.
+
+## Feedback
+
+Found a bug or have a suggestion? [Open an issue](https://github.com/rickson173/FloatingChat/issues).
+
+If FloatingChat helps your workflow, consider starring the repository. ⭐
